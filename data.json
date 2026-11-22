@@ -1,0 +1,81 @@
+{
+  "updated": "2026-11-22",
+  "source": "github.com/trending?since=weekly",
+  "weeks": [
+    {
+      "label": "Semana del 16 al 22 de noviembre de 2026",
+      "picks": [
+        {
+          "repo": "affaan-m/ECC",
+          "language": "JavaScript",
+          "topic": "Optimización",
+          "stars_week": 5685,
+          "stars_total": 308943,
+          "summary": "Sistema para optimizar el rendimiento de los agentes de código: skills, memoria, seguridad y un flujo de desarrollo que investiga primero."
+        },
+        {
+          "repo": "Tencent/LoopForge",
+          "language": "Go",
+          "topic": "Automatización",
+          "stars_week": 4716,
+          "stars_total": 5646,
+          "summary": "Workflows self-hosted para entregar código con agentes. Orquesta CodeBuddy, Codex y Claude Code con scripts y aprobación humana."
+        },
+        {
+          "repo": "alibaba/open-code-review",
+          "language": "Go",
+          "topic": "Automatización",
+          "stars_week": 4032,
+          "stars_total": 55383,
+          "summary": "Herramienta de revisión de código con arquitectura híbrida: pipelines deterministas combinados con IA. Pensada para escalar."
+        },
+        {
+          "repo": "ag-ui-protocol/ag-ui",
+          "language": "TypeScript",
+          "topic": "Agentes",
+          "stars_week": 3792,
+          "stars_total": 21173,
+          "summary": "AG-UI, un protocolo para conectar agentes con aplicaciones de frontend y que interactúen con el usuario."
+        },
+        {
+          "repo": "ChromeDevTools/chrome-devtools-mcp",
+          "language": "TypeScript",
+          "topic": "Optimización",
+          "stars_week": 2795,
+          "stars_total": 58825,
+          "summary": "Chrome DevTools para agentes de código: el agente puede inspeccionar la página, la red y el rendimiento en un navegador real."
+        },
+        {
+          "repo": "vercel-labs/agent-browser",
+          "language": "Rust",
+          "topic": "Agentes",
+          "stars_week": 2193,
+          "stars_total": 53402,
+          "summary": "CLI de automatización de navegador pensado para que lo use un agente de IA."
+        },
+        {
+          "repo": "JuliusBrussee/caveman",
+          "language": "Go",
+          "topic": "Optimización",
+          "stars_week": 2166,
+          "stars_total": 122158,
+          "summary": "Skill y proxy local para agentes de código que acortan las respuestas y gastan menos tokens."
+        }
+      ],
+      "radar": [
+        {
+          "repo": "backnotprop/plannotator",
+          "note": "Espacio para planificar, anotar y revisar el trabajo de agentes con tu equipo."
+        },
+        {
+          "repo": "opensandbox-group/OpenSandbox",
+          "note": "Entorno aislado y rápido para ejecutar agentes de IA de forma segura."
+        },
+        {
+          "repo": "jingyaogong/minimind",
+          "note": "Entrenar un modelo de lenguaje de 64M desde cero en unas dos horas."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ranking semanal de repos de GitHub sobre automatización, agentes de IA y optimización.">
+<title>Repos de la Semana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Layout: una tabla de posiciones. Cada repo es una fila con su barra de estrellas ganadas en la semana, a escala común. */
+  :root {
+    --bg: #f2f5f7;
+    --surface: #ffffff;
+    --fg: #14212b;
+    --muted: #5a6b78;
+    --line: #d9e1e7;
+    --accent: #0a6c8f;
+    --accent-soft: #dcedf4;
+    --bar: #0a6c8f;
+    --bar-track: #e6edf1;
+    --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+    --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e151a; --surface: #151e25; --fg: #e6edf2; --muted: #93a4b1; --line: #26333d;
+      --accent: #5cc0de; --accent-soft: #17313c; --bar: #5cc0de; --bar-track: #1f2c35;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e151a; --surface: #151e25; --fg: #e6edf2; --muted: #93a4b1; --line: #26333d;
+    --accent: #5cc0de; --accent-soft: #17313c; --bar: #5cc0de; --bar-track: #1f2c35;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+    padding-block: 2.5rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.75rem; }
+
+  header { display: flex; flex-direction: column; gap: 0.5rem; }
+  .kicker { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+  .lede { color: var(--muted); max-width: 60ch; margin: 0; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    font: inherit; font-size: 0.85rem; font-weight: 500; color: var(--fg); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .chip:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select {
+    font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 0.35rem 0.6rem; max-width: 100%;
+  }
+
+  ol.board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.25rem 1rem;
+    padding: 1.15rem 0; border-bottom: 1px solid var(--line);
+  }
+  .rank { font-family: var(--f-mono); font-size: 0.95rem; color: var(--muted); padding-top: 0.2rem; }
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .title-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; }
+  .repo { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none; overflow-wrap: anywhere; }
+  .repo:hover { color: var(--accent); text-decoration: underline; }
+  .repo .owner { font-weight: 500; color: var(--muted); }
+  .tag { font-family: var(--f-mono); font-size: 0.72rem; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 0.1rem 0.45rem; }
+  .meta { font-family: var(--f-mono); font-size: 0.78rem; color: var(--muted); }
+  .summary { margin: 0; max-width: 62ch; }
+  .idea { margin: 0; max-width: 62ch; color: var(--muted); font-size: 0.9rem; }
+  .idea b { color: var(--fg); font-weight: 600; }
+
+  .stat { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; max-width: 520px; }
+  .track { height: 8px; background: var(--bar-track); border-radius: 4px; overflow: hidden; }
+  .fill { height: 100%; background: var(--bar); border-radius: 4px; }
+  .num { font-family: var(--f-mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .num small { color: var(--muted); font-size: 0.75rem; }
+
+  h2 { font-family: var(--f-display); font-size: 1.1rem; margin: 0 0 0.6rem; }
+  .radar { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .radar-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 0.95rem; min-width: 0; }
+  .radar-item a { font-family: var(--f-display); font-weight: 700; color: var(--fg); text-decoration: none; overflow-wrap: anywhere; }
+  .radar-item a:hover { color: var(--accent); text-decoration: underline; }
+  .radar-item p { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--muted); }
+
+  .note { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; max-width: 70ch; }
+  .note p { margin: 0 0 0.4rem; }
+  .empty { color: var(--muted); padding: 1.5rem 0; }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.25rem 0.6rem; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">GitHub · cada lunes</span>
+    <h1>Repos de la semana</h1>
+    <p class="lede">Los repositorios que más estrellas ganaron esta semana en automatización, agentes de IA y optimización, con una línea sobre qué hacen y para qué te pueden servir.</p>
+  </header>
+
+  <div class="controls">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+    <label for="week" class="meta">Semana
+      <select id="week"></select>
+    </label>
+  </div>
+
+  <section aria-label="Ranking semanal">
+    <ol class="board" id="board"><li class="empty">Cargando repos…</li></ol>
+  </section>
+
+  <section id="radar-section" hidden>
+    <h2>También en el radar</h2>
+    <div class="radar" id="radar"></div>
+  </section>
+
+  <div class="note">
+    <p>Las estrellas de la semana las calcula GitHub en su página de trending. La barra compara los repos de esta lista entre sí.</p>
+    <p>Un salto muy rápido de estrellas no garantiza calidad: revisá el código y los permisos antes de instalar o ejecutar nada de un repo que no conocés.</p>
+    <p id="updated"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var TOPICS = ["Todos", "Agentes", "Automatización", "Optimización"];
+  var data = null, week = 0, topic = "Todos";
+  var nf = new Intl.NumberFormat("es-AR");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function repoLink(name, cls) {
+    var a = el("a", cls);
+    a.href = "https://github.com/" + name;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    var parts = name.split("/");
+    var owner = el("span", "owner", parts[0] + " / ");
+    a.appendChild(owner);
+    a.appendChild(document.createTextNode(parts[1] || ""));
+    return a;
+  }
+
+  function renderChips() {
+    var box = document.getElementById("chips");
+    box.textContent = "";
+    TOPICS.forEach(function (t) {
+      var b = el("button", "chip", t);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(t === topic));
+      b.addEventListener("click", function () { topic = t; renderChips(); renderWeek(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderWeek() {
+    var w = data.weeks[week];
+    var picks = w.picks.filter(function (p) { return topic === "Todos" || p.topic === topic; });
+    var max = Math.max.apply(null, w.picks.map(function (p) { return p.stars_week; }));
+    var board = document.getElementById("board");
+    board.textContent = "";
+    if (!picks.length) { board.appendChild(el("li", "empty", "Esta semana no hay repos de ese tema.")); }
+    picks.forEach(function (p, i) {
+      var li = el("li", "row");
+      li.appendChild(el("span", "rank", String(i + 1).padStart(2, "0")));
+      var main = el("div", "main");
+
+      var line = el("div", "title-line");
+      line.appendChild(repoLink(p.repo, "repo"));
+      line.appendChild(el("span", "tag", p.topic));
+      if (p.language) line.appendChild(el("span", "meta", p.language));
+      main.appendChild(line);
+
+      main.appendChild(el("p", "summary", p.summary));
+
+      var stat = el("div", "stat");
+      var track = el("div", "track");
+      var fill = el("div", "fill");
+      fill.style.width = Math.max(2, Math.round(p.stars_week / max * 100)) + "%";
+      track.appendChild(fill);
+      stat.appendChild(track);
+      var num = el("span", "num", "+" + nf.format(p.stars_week) + " ");
+      num.appendChild(el("small", null, "esta semana · " + nf.format(p.stars_total) + " en total"));
+      stat.appendChild(num);
+      main.appendChild(stat);
+
+      if (p.idea) {
+        var idea = el("p", "idea");
+        idea.appendChild(el("b", null, "Para vos: "));
+        idea.appendChild(document.createTextNode(p.idea));
+        main.appendChild(idea);
+      }
+      li.appendChild(main);
+      board.appendChild(li);
+    });
+
+    var radar = document.getElementById("radar");
+    radar.textContent = "";
+    var rs = document.getElementById("radar-section");
+    rs.hidden = !(w.radar && w.radar.length);
+    (w.radar || []).forEach(function (r) {
+      var item = el("div", "radar-item");
+      item.appendChild(repoLink(r.repo));
+      item.appendChild(el("p", null, r.note));
+      radar.appendChild(item);
+    });
+  }
+
+  function init() {
+    var sel = document.getElementById("week");
+    data.weeks.forEach(function (w, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = w.label;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function () { week = Number(sel.value); renderWeek(); });
+    document.getElementById("updated").textContent = "Actualizado el " + data.updated + ". Fuente: " + data.source + ".";
+    renderChips();
+    renderWeek();
+  }
+
+  fetch("data.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { data = d; init(); })
+    .catch(function () {
+      document.getElementById("board").innerHTML = "";
+      document.getElementById("board").appendChild(el("li", "empty", "No se pudieron cargar los repos. Volvé a abrir la página en un momento."));
+    });
+})();
+</script>
+</body>
+</html>
