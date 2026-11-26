@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Ranking semanal de repos de GitHub sobre automatización, agentes de IA y optimización.">
 <title>Repos de la Semana</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e151a">
+<meta name="apple-mobile-web-app-title" content="Repos">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
   /* Layout: una tabla de posiciones. Cada repo es una fila con su barra de estrellas ganadas en la semana, a escala común. */
@@ -249,6 +255,10 @@
       document.getElementById("board").appendChild(el("li", "empty", "No se pudieron cargar los repos. Volvé a abrir la página en un momento."));
     });
 })();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function () {});
+}
 </script>
 </body>
 </html>
