@@ -1,7 +1,82 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "source": "github.com/trending?since=weekly",
   "weeks": [
+    {
+      "label": "Semana del 23 al 29 de noviembre de 2026",
+      "picks": [
+        {
+          "repo": "google-labs-code/stitch-skills",
+          "language": "TypeScript",
+          "stars_week": 2387,
+          "stars_total": 14651,
+          "topic": "Agentes",
+          "summary": "Biblioteca de skills para agentes pensadas para usarse con el servidor MCP de Stitch. Siguen el estándar abierto de Agent Skills, así que funcionan con distintos agentes de código."
+        },
+        {
+          "repo": "n8n-io/nod",
+          "language": "TypeScript",
+          "stars_week": 2065,
+          "stars_total": 5452,
+          "topic": "Automatización",
+          "summary": "Agente personal open source con su propia computadora: persigue facturas, prepara llamadas y cancela pruebas gratis en sitios web reales. Pide permiso antes de actuar y corre en tu máquina."
+        },
+        {
+          "repo": "addyosmani/agent-skills",
+          "language": "JavaScript",
+          "stars_week": 1681,
+          "stars_total": 121499,
+          "topic": "Agentes",
+          "summary": "Colección de skills de ingeniería de nivel producción para agentes de IA que escriben código."
+        },
+        {
+          "repo": "obsidianmd/obsidian-skills",
+          "language": "Shell",
+          "stars_week": 1465,
+          "stars_total": 55211,
+          "topic": "Agentes",
+          "summary": "Skills oficiales para que tu agente aprenda a usar Obsidian y formatos abiertos como Markdown, Bases y JSON Canvas."
+        },
+        {
+          "repo": "backnotprop/plannotator",
+          "language": "TypeScript",
+          "stars_week": 1370,
+          "stars_total": 15798,
+          "topic": "Automatización",
+          "summary": "Espacio de trabajo para seguir de cerca a tus agentes: planificar, anotar, revisar código, compartir con el equipo y mandarles todo el feedback con un clic."
+        },
+        {
+          "repo": "ChromeDevTools/chrome-devtools-mcp",
+          "language": "TypeScript",
+          "stars_week": 1061,
+          "stars_total": 59901,
+          "topic": "Automatización",
+          "summary": "Servidor MCP que les da a los agentes de código acceso a Chrome DevTools para inspeccionar y manejar el navegador."
+        },
+        {
+          "repo": "a2ui-project/a2ui",
+          "language": "TypeScript",
+          "stars_week": 1015,
+          "stars_total": 19077,
+          "topic": "Agentes",
+          "summary": "Framework open source de UI generativa: los agentes transmiten datos de layout y las apps los renderizan con componentes nativos en React, Angular, Lit, Flutter, SwiftUI y Jetpack Compose."
+        }
+      ],
+      "radar": [
+        {
+          "repo": "tobi/qmd",
+          "note": "Mini buscador por línea de comandos para tus docs, notas y bases de conocimiento, todo local."
+        },
+        {
+          "repo": "opensandbox-group/OpenSandbox",
+          "note": "Runtime de sandbox seguro, rápido y extensible para ejecutar agentes de IA."
+        },
+        {
+          "repo": "runkids/skillshare",
+          "note": "Sincroniza skills, agentes, MCP y plugins en todas tus CLI de IA con un solo comando."
+        }
+      ]
+    },
     {
       "label": "Semana del 16 al 22 de noviembre de 2026",
       "picks": [
